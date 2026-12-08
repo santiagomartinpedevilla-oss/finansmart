@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FinanSmart: herramientas para organizar tus finanzas, ahorrar y aprender.">
+<title>FinanSmart | Finanzas más simples</title>
+<style>
+:root{--navy:#102b46;--blue:#2563eb;--cyan:#7dd3fc;--pale:#eff6ff;--ink:#172b3d;--muted:#64748b;--line:#e2e8f0;--bg:#f5f8fc;--green:#0f9f6e;--gold:#d69e36}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:14px max(5vw,22px);display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #0b203522}
+.logo{font-size:1.45rem;font-weight:850;letter-spacing:-.6px;white-space:nowrap}.logo span{color:var(--cyan)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#dbeafe;text-decoration:none;font-size:.88rem}nav a:hover{color:white;text-decoration:underline}
+.menu-btn{display:none;background:#244663;padding:9px 12px;margin:0}
+.hero{background:radial-gradient(circle at 80% 20%,#23618a 0,transparent 33%),linear-gradient(120deg,#102b46,#174a70);color:white;padding:66px max(5vw,22px) 72px}.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:#93c5fd;text-transform:uppercase;letter-spacing:1.8px;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;max-width:720px;margin:14px 0}.hero p{color:#dbeafe;font-size:1.08rem;max-width:640px;line-height:1.7}
+.button{display:inline-block;background:#7dd3fc;color:#102b46;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:12px}
+main{max-width:1120px;margin:0 auto;padding:42px 22px 70px}.section-head{margin-bottom:22px}.section-head h2{font-size:1.7rem;margin:0 0 7px}.section-head p,.muted{color:var(--muted);line-height:1.6}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 20px #102b4609}
+.card h3{margin:8px 0}.icon{width:42px;height:42px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:1.35rem}
+.tool{margin-top:25px;scroll-margin-top:90px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+label{display:block;font-size:.9rem;font-weight:700;margin:13px 0 6px}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+button{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;font:inherit;font-weight:750;cursor:pointer;margin-top:14px}button:hover{filter:brightness(.94)}button.secondary{background:#e8eef6;color:#18334e}button.danger{background:#fff1f2;color:#9f1239}button.gold{background:#f5e7c6;color:#76500b}
+.result{margin-top:15px;padding:14px;border-radius:11px;background:#ecfdf5;border:1px solid #bbf7d0;line-height:1.6}.result strong{color:#047857;font-size:1.2rem}
+.small{font-size:.82rem;color:var(--muted);line-height:1.55}.tag{display:inline-block;border-radius:99px;padding:4px 9px;font-size:.72rem;font-weight:850;letter-spacing:.3px;background:#e8eef6;color:#31506b}.tag.gold{background:#fff4d6;color:#8a5a00}.tag.green{background:#dcfce7;color:#166534}
+.premium-banner{background:linear-gradient(120deg,#122f4c,#1d5277);color:white;border-radius:20px;padding:27px;display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center}
+.premium-banner p{color:#dbeafe;line-height:1.6}.price{font-size:2.3rem;font-weight:850;letter-spacing:-1px}.price small{font-size:.9rem;font-weight:500;color:#dbeafe;letter-spacing:0}
+.locked{position:relative;overflow:hidden;border:1px solid #e8d7aa}.locked:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffffd9,#ffffffeb);pointer-events:none}
+.locked .lock-content{position:relative;z-index:1;text-align:center;padding:15px 5px}.lock-icon{font-size:1.8rem}.premium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.list{padding-left:19px;color:var(--muted);line-height:1.8}.inline-buttons{display:flex;gap:9px;flex-wrap:wrap}.inline-buttons button{margin-top:9px}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:.9rem}th{color:var(--muted)}
+.progress{height:10px;background:#e8eef6;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#2563eb;width:0}
+footer{background:#0b2035;color:#cbd5e1;padding:28px max(5vw,22px);text-align:center;font-size:.88rem}
+.hidden{display:none!important}.note{border-left:3px solid #60a5fa;padding:9px 12px;background:#eff6ff;color:#31506b;border-radius:6px;font-size:.83rem;line-height:1.5}
+@media(max-width:850px){.tools,.premium-grid{grid-template-columns:1fr 1fr}.tool-grid{grid-template-columns:1fr}.premium-banner{grid-template-columns:1fr}header{flex-wrap:wrap}.menu-btn{display:block}nav{display:none;width:100%;flex-direction:column;padding:8px 0}nav.open{display:flex}}
+@media(max-width:540px){.tools,.premium-grid{grid-template-columns:1fr}.hero{padding-top:48px;padding-bottom:52px}.premium-banner{padding:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Finan<span>Smart</span></div>
+  <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menú</button>
+  <nav id="mainNav" aria-label="Navegación principal">
+    <a href="#herramientas">Gratis</a><a href="#premium">Premium</a><a href="#gastos">Gastos</a><a href="#metas">Metas</a><a href="#academia">Aprendé</a>
+  </nav>
+</header>
+<section class="hero"><div class="hero-inner">
+  <div class="eyebrow">Finanzas claras para todos</div>
+  <h1>Organizá tu dinero. Planificá tu futuro.</h1>
+  <p>Calculadoras simples, herramientas para ordenar tus gastos y recursos para aprender finanzas a tu ritmo.</p>
+  <a class="button" href="#herramientas">Explorar herramientas ↓</a>
+</div></section>
+<main>
+  <section id="herramientas">
+    <div class="section-head"><span class="tag green">PLAN GRATUITO</span><h2>Empezá por lo esencial</h2><p>Herramientas gratuitas para hacer tus primeros cálculos.</p></div>
+    <div class="tools">
+      <article class="card"><div class="icon">🐷</div><h3>Plan de ahorro</h3><p class="muted">Calculá cuánto podrías juntar aportando dinero cada mes.</p><a href="#ahorro">Abrir calculadora →</a></article>
+      <article class="card"><div class="icon">📈</div><h3>Interés compuesto</h3><p class="muted">Explorá cómo podría crecer un ahorro con una tasa hipotética.</p><a href="#interes">Hacer un cálculo →</a></article>
+      <article class="card"><div class="icon">💱</div><h3>Conversor USD / ARS</h3><p class="muted">Convertí monedas con una cotización que ingreses vos.</p><a href="#conversor">Convertir →</a></article>
+    </div>
+  </section>
+
+  <section class="tool" id="premium">
+    <div class="premium-banner">
+      <div><span class="tag gold">FINANSMART PREMIUM</span><h2 style="font-size:1.9rem;margin:12px 0 5px">Más herramientas. Más claridad.</h2>
+      <p>Un espacio avanzado para llevar el control de tus gastos, planificar objetivos y explorar escenarios financieros.</p>
+      <div class="price">US$9,99 <small>/ mes</small></div>
+      <p class="small" style="color:#dbeafe">Precio de referencia. El cobro real y la disponibilidad dependerán del proveedor de pagos.</p></div>
+      <div><h3>Incluye todo esto:</h3><ul class="list" style="color:#e0f2fe"><li>Panel y reportes visuales</li><li>Control de gastos por categoría</li><li>Metas de ahorro ilimitadas</li><li>Simulador de escenarios</li><li>Academia financiera ampliada</li></ul><button class="gold" id="previewBtn">Probar vista previa Premium</button><p class="small" style="color:#dbeafe">La vista previa permite probar el diseño; no activa una suscripción ni realiza cobros.</p></div>
+    </div>
+    <div class="note" style="margin-top:14px">La suscripción todavía no cobra dinero. Para vender Premium de verdad habrá que incorporar registro de usuarios, pagos y verificación segura en un servidor. No ingreses datos de pago en esta demostración.</div>
+  </section>
+
+  <section class="tool tool-grid" id="ahorro"><div class="card">
+    <div class="section-head"><h2>🐷 Calculadora de ahorros</h2><p>Ingresá cuánto tenés y cuánto podrías guardar por mes.</p></div>
+    <label for="initial">Ahorro inicial ($)</label><input id="initial" type="number" min="0" value="10000">
+    <label for="monthly">Aporte mensual ($)</label><input id="monthly" type="number" min="0" value="5000">
+    <label for="months">¿Durante cuántos meses?</label><input id="months" type="number" min="1" max="600" value="12">
+    <button onclick="calcSavings()">Calcular ahorro</button><div class="result" id="savingResult" aria-live="polite">Tu resultado aparecerá acá.</div>
+  </div><div class="card"><h3>¿Cómo se calcula?</h3><p class="muted">Suma tu ahorro inicial y todos los aportes mensuales. No incluye intereses, inflación ni cambios de precios.</p><p class="small">Ejemplo: si empezás con $10.000 y guardás $5.000 por mes durante 12 meses, habrás aportado $70.000.</p></div></section>
+
+  <section class="tool tool-grid" id="interes"><div class="card">
+    <div class="section-head"><h2>📈 Interés compuesto</h2><p>Probá una tasa anual estimada para entender el efecto del tiempo.</p></div>
+    <label for="capital">Capital inicial ($)</label><input id="capital" type="number" min="0" value="50000">
+    <label for="contribution">Aporte mensual ($)</label><input id="contribution" type="number" min="0" value="5000">
+    <label for="rate">Tasa anual hipotética (%)</label><input id="rate" type="number" min="0" max="1000" step=".1" value="20">
+    <label for="years">Plazo (años)</label><input id="years" type="number" min="1" max="80" value="5">
+    <button onclick="calcCompound()">Calcular proyección</button><div class="result" id="compoundResult" aria-live="polite">Tu resultado aparecerá acá.</div>
+  </div><div class="card"><h3>¿Qué es el interés compuesto?</h3><p class="muted">Los intereses generados también pueden producir intereses en períodos siguientes.</p><p class="small">La tasa es hipotética: el resultado no garantiza rendimientos reales y no contempla impuestos, comisiones ni inflación.</p></div></section>
+
+  <section class="tool tool-grid" id="conversor"><div class="card">
+    <div class="section-head"><h2>💱 Conversor USD / ARS</h2><p>Usá una cotización que ingreses vos.</p></div>
+    <label for="exchangeRate">Cotización (pesos por 1 dólar)</label><input id="exchangeRate" type="number" min=".01" step=".01" value="1000">
+    <label for="convertAmount">Monto a convertir</label><input id="convertAmount" type="number" min="0" step=".01" value="100">
+    <label for="convertDirection">Dirección</label><select id="convertDirection"><option value="usd-ars">Dólares (USD) → Pesos (ARS)</option><option value="ars-usd">Pesos (ARS) → Dólares (USD)</option></select>
+    <button onclick="convertCurrency()">Convertir</button><div class="result" id="conversionResult" aria-live="polite">Ingresá la cotización y el monto.</div>
+    <p class="small">La cotización inicial es solo un ejemplo, no es un valor actual. Los distintos tipos de dólar pueden tener precios diferentes.</p>
+  </div><div class="card"><h3>Una conversión orientativa</h3><p class="muted">El conversor hace una cuenta matemática con el valor que escribas. No compra ni vende moneda.</p></div></section>
+
+  <section class="tool" id="premium-tools">
+    <div class="section-head"><span class="tag gold">PREMIUM · VISTA PREVIA</span><h2>Herramientas avanzadas</h2><p>Probá las funciones de ejemplo. Para desbloquearlas en una versión comercial se necesitará validar una suscripción real.</p></div>
+    <div class="premium-grid">
+      <article class="card premium-feature" data-premium="true"><div class="icon">📊</div><h3>Panel financiero</h3><p class="muted">Resumen visual de ingresos, gastos y saldo.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><div id="dashboardSummary" class="result">Cargá tus movimientos en Control de gastos.</div></div></article>
+      <article class="card premium-feature" data-premium="true"><div class="icon">🧾</div><h3>Control por categorías</h3><p class="muted">Registrá movimientos y revisá en qué se distribuyen.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><p class="small">Los movimientos de ejemplo se guardan solo en este navegador.</p><label for="moveName">Descripción</label><input id="moveName" placeholder="Ej. Transporte"><label for="moveAmount">Monto ($)</label><input id="moveAmount" type="number" min="0" placeholder="2500"><label for="moveType">Tipo</label><select id="moveType"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select><label for="moveCategory">Categoría</label><select id="moveCategory"><option>Comida</option><option>Transporte</option><option>Hogar</option><option>Estudio</option><option>Entretenimiento</option><option>Otros</option></select><button onclick="addMove()">Agregar movimiento</button><div id="movesList" class="small"></div></div></article>
+      <article class="card premium-feature" data-premium="true"><div class="icon">🎯</div><h3>Objetivos de ahorro</h3><p class="muted">Definí una meta y seguí cuánto te falta.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><label for="goalName">Nombre del objetivo</label><input id="goalName" placeholder="Ej. Viaje"><label for="goalTarget">Monto objetivo ($)</label><input id="goalTarget" type="number" min="1" placeholder="100000"><label for="goalCurrent">Ya ahorré ($)</label><input id="goalCurrent" type="number" min="0" placeholder="20000"><button onclick="calcGoal()">Calcular progreso</button><div id="goalResult" class="result">Tu progreso aparecerá acá.</div></div></article>
+      <article class="card premium-feature" data-premium="true"><div class="icon">🧮</div><h3>Simulador de escenarios</h3><p class="muted">Compará escenarios hipotéticos de ahorro.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><label for="scenarioAmount">Aporte mensual ($)</label><input id="scenarioAmount" type="number" min="0" value="10000"><label for="scenarioMonths">Plazo (meses)</label><input id="scenarioMonths" type="number" min="1" max="600" value="24"><button onclick="calcScenario()">Comparar escenarios</button><div id="scenarioResult" class="result">Los resultados aparecerán acá.</div></div></article>
+      <article class="card premium-feature" data-premium="true"><div class="icon">📚</div><h3>Academia ampliada</h3><p class="muted">Lecciones sobre presupuesto, inflación y riesgo.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><ul class="list"><li><b>Presupuesto:</b> organizar ingresos y gastos de forma realista.</li><li><b>Inflación:</b> entender cómo cambia el poder de compra.</li><li><b>Diversificación:</b> aprender por qué distribuir riesgos puede importar.</li><li><b>Interés compuesto:</b> reconocer el efecto del tiempo y la reinversión.</li></ul></div></article>
+      <article class="card premium-feature" data-premium="true"><div class="icon">📥</div><h3>Reporte mensual</h3><p class="muted">Descargá un resumen de los movimientos de ejemplo.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><button onclick="downloadReport()">Descargar reporte CSV</button><p class="small">El archivo se genera en tu navegador.</p></div></article>
+    </div>
+  </section>
+
+  <section class="tool" id="gastos"><div class="section-head"><h2>🧾 Control mensual básico</h2><p>Calculá la diferencia entre tus ingresos y gastos.</p></div><div class="card tool-grid"><div><label for="income">Ingresos del mes ($)</label><input id="income" type="number" min="0" value="150000"><label for="expenses">Gastos del mes ($)</label><input id="expenses" type="number" min="0" value="95000"><button onclick="calcBudget()">Ver mi saldo</button></div><div><div class="result" id="budgetResult">Tu saldo aparecerá acá.</div><p class="small">Los cálculos se realizan en esta página y no se conectan a cuentas bancarias.</p></div></div></section>
+
+  <section class="tool" id="metas"><div class="section-head"><h2>💡 Ideas para organizarte</h2><p>Pequeños hábitos para entender mejor tus finanzas.</p></div><div class="tools"><article class="card"><h3>Registrá tus gastos</h3><p class="muted">Anotar los gastos ayuda a reconocer patrones y planificar.</p></article><article class="card"><h3>Definí objetivos</h3><p class="muted">Una meta concreta puede ayudarte a organizar tus prioridades.</p></article><article class="card"><h3>Revisá tus planes</h3><p class="muted">Los presupuestos se pueden ajustar cuando cambian tus necesidades.</p></article></div></section>
+
+  <section class="tool" id="academia"><div class="section-head"><h2>📚 Aprendé finanzas</h2><p>Conceptos básicos para empezar.</p></div><div class="tools"><article class="card"><h3>Presupuesto</h3><p class="muted">Un plan para decidir cómo distribuir el dinero que recibís.</p></article><article class="card"><h3>Inflación</h3><p class="muted">Un aumento general de precios que reduce cuánto podés comprar con la misma cantidad de dinero.</p></article><article class="card"><h3>Riesgo y rendimiento</h3><p class="muted">En general, buscar un rendimiento mayor implica aceptar más incertidumbre.</p></article></div></section>
+
+  <section class="tool card" id="datos"><h2>💾 Tus datos</h2><p class="muted">Los valores y movimientos de esta demostración se guardan localmente en este navegador, cuando está disponible.</p><p class="small" id="saveStatus" aria-live="polite">Guardado local listo.</p><div class="inline-buttons"><button class="secondary" onclick="saveNow()">Guardar ahora</button><button class="danger" onclick="resetData()">Borrar mis datos guardados</button></div><p class="small">No ingreses datos bancarios, contraseñas ni información sensible. Esta web no se conecta a bancos.</p></section>
+  <p class="small" style="margin-top:28px">FinanSmart es un proyecto educativo. No es un banco, no ofrece asesoramiento financiero personalizado y sus simulaciones no garantizan resultados.</p>
+</main>
+<footer>© 2026 FinanSmart · Tus finanzas, más simples.</footer>
+<script>
+const ids=['initial','monthly','months','capital','contribution','rate','years','exchangeRate','convertAmount','convertDirection','income','expenses'];
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(n);
+let moves=[];
+function calcSavings(){let n=Math.floor(num('months'));if(n<1||n>600){savingResult.textContent='Ingresá entre 1 y 600 meses.';return}let total=num('initial')+num('monthly')*n;savingResult.innerHTML='Al finalizar tendrías aproximadamente:<br><strong>'+money(total)+'</strong><br><span class="small">Sin intereses ni inflación.</span>'}
+function calcCompound(){let p=num('capital'),m=num('contribution'),a=num('rate')/100,y=Math.floor(num('years'));if(y<1||y>80||a>10){compoundResult.textContent='Ingresá un plazo de 1 a 80 años y una tasa de hasta 1000%.';return}let r=Math.pow(1+a,1/12)-1,b=p,n=y*12;for(let i=0;i<n;i++)b=b*(1+r)+m;compoundResult.innerHTML='Valor futuro estimado:<br><strong>'+money(b)+'</strong><br><span class="small">Aportado: '+money(p+m*n)+'. Interés estimado: '+money(b-p-m*n)+'.</span>'}
+function calcBudget(){let bal=num('income')-num('expenses');budgetResult.innerHTML='Tu saldo del mes:<br><strong>'+money(bal)+'</strong><br><span class="small">'+(bal>=0?'Tus ingresos superan tus gastos.':'Tus gastos superan tus ingresos.')+'</span>'}
+function convertCurrency(){let r=num('exchangeRate'),a=num('convertAmount'),d=convertDirection.value;if(r<=0){conversionResult.textContent='Ingresá una cotización mayor que cero.';return}let v=d==='usd-ars'?a*r:a/r;conversionResult.innerHTML='Resultado aproximado:<br><strong>'+(d==='usd-ars'?money(v):new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v))+'</strong><br><span class="small">Cotización utilizada: '+money(r)+' por USD 1.</span>'}
+function addMove(){let name=moveName.value.trim(),amount=num('moveAmount');if(!name||amount<=0){alert('Completá una descripción y un monto mayor que cero.');return}moves.push({name,amount,type:moveType.value,category:moveCategory.value});moveName.value='';moveAmount.value='';renderMoves();saveNow()}
+function renderMoves(){let totalIn=0,totalOut=0;let rows=moves.map((m,i)=>{if(m.type==='ingreso')totalIn+=m.amount;else totalOut+=m.amount;return `<tr><td>${escapeHtml(m.name)}</td><td>${m.category}</td><td>${m.type==='ingreso'?'Ingreso':'Gasto'}</td><td>${money(m.amount)}</td><td><button class="danger" style="margin:0;padding:5px 8px" onclick="removeMove(${i})">×</button></td></tr>`}).join('');movesList.innerHTML=moves.length?`<table><tr><th>Detalle</th><th>Categoría</th><th>Tipo</th><th>Monto</th><th></th></tr>${rows}</table><p><b>Ingresos:</b> ${money(totalIn)} · <b>Gastos:</b> ${money(totalOut)} · <b>Saldo:</b> ${money(totalIn-totalOut)}</p>`:'Todavía no agregaste movimientos.';dashboardSummary.innerHTML=`Ingresos registrados: <b>${money(totalIn)}</b><br>Gastos registrados: <b>${money(totalOut)}</b><br>Saldo: <b>${money(totalIn-totalOut)}</b>`}
+function removeMove(i){moves.splice(i,1);renderMoves();saveNow()}
+function calcGoal(){let t=num('goalTarget'),c=num('goalCurrent');if(t<=0){goalResult.textContent='Ingresá un monto objetivo mayor que cero.';return}let pct=Math.min(100,c/t*100);goalResult.innerHTML=`${escapeHtml(goalName.value||'Tu objetivo')}: <strong>${pct.toFixed(1)}%</strong><div class="progress"><span style="width:${pct}%"></span></div>Te faltan ${money(Math.max(0,t-c))}.`}
+function calcScenario(){let a=num('scenarioAmount'),n=Math.floor(num('scenarioMonths'));if(n<1||n>600){scenarioResult.textContent='Ingresá entre 1 y 600 meses.';return}scenarioResult.innerHTML=`Sin rendimiento: <b>${money(a*n)}</b><br>Con un ejemplo hipotético del 1% mensual: <b>${money(a*(Math.pow(1.01,n)-1)/.01)}</b><br><span class="small">No es una tasa real ni una promesa de rendimiento.</span>`}
+function downloadReport(){let csv='Descripcion,Categoria,Tipo,Monto\\n'+moves.map(m=>[m.name,m.category,m.type,m.amount].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\\n');let blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='finansmart-reporte.csv';a.click();URL.revokeObjectURL(url)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveNow(){try{localStorage.setItem('finansmart-v2',JSON.stringify({values:Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value])),moves}));saveStatus.textContent='✓ Datos guardados en este navegador.'}catch(e){saveStatus.textContent='No se pudieron guardar los datos.'}}
+function loadSaved(){try{let d=JSON.parse(localStorage.getItem('finansmart-v2')||'{}');if(d.values)ids.forEach(id=>{if(d.values[id]!==undefined)document.getElementById(id).value=d.values[id]});moves=Array.isArray(d.moves)?d.moves:[]}catch(e){}}
+function resetData(){if(!confirm('¿Borrar los valores y movimientos guardados en este navegador?'))return;localStorage.removeItem('finansmart-v2');location.reload()}
+let preview=false;previewBtn.addEventListener('click',()=>{preview=!preview;document.querySelectorAll('.premium-feature').forEach(c=>{c.querySelector('.lock-content').classList.toggle('hidden',preview);c.querySelector('.feature-body').classList.toggle('hidden',!preview)});previewBtn.textContent=preview?'Cerrar vista previa Premium':'Probar vista previa Premium';if(preview)renderMoves()});
+menuToggle.addEventListener('click',()=>{let open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});
+document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));
+loadSaved();calcSavings();calcCompound();calcBudget();convertCurrency();renderMoves();ids.forEach(id=>document.getElementById(id).addEventListener('change',saveNow));
+</script>
+</body></html>
