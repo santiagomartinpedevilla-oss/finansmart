@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="FinanSmart: herramientas para organizar tus finanzas, ahorrar y aprender.">
+<meta name="description" content="FinanSmart: herramientas gratuitas y plantillas descargables para organizar tus finanzas, ahorrar y aprender.">
 <title>FinanSmart | Finanzas más simples</title>
 <style>
 :root{--navy:#102b46;--blue:#2563eb;--cyan:#7dd3fc;--pale:#eff6ff;--ink:#172b3d;--muted:#64748b;--line:#e2e8f0;--bg:#f5f8fc;--green:#0f9f6e;--gold:#d69e36}
@@ -42,7 +42,7 @@ footer{background:#0b2035;color:#cbd5e1;padding:28px max(5vw,22px);text-align:ce
   <div class="logo">Finan<span>Smart</span></div>
   <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menú</button>
   <nav id="mainNav" aria-label="Navegación principal">
-    <a href="#herramientas">Gratis</a><a href="#premium">Premium</a><a href="#gastos">Gastos</a><a href="#metas">Metas</a><a href="#academia">Aprendé</a>
+    <a href="#herramientas">Gratis</a><a href="#premium">Premium</a><a href="#plantillas">Plantillas</a><a href="#gastos">Gastos</a><a href="#metas">Metas</a><a href="#academia">Aprendé</a>
   </nav>
 </header>
 <section class="hero"><div class="hero-inner">
@@ -108,6 +108,32 @@ footer{background:#0b2035;color:#cbd5e1;padding:28px max(5vw,22px);text-align:ce
       <article class="card premium-feature" data-premium="true"><div class="icon">📚</div><h3>Academia ampliada</h3><p class="muted">Lecciones sobre presupuesto, inflación y riesgo.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><ul class="list"><li><b>Presupuesto:</b> organizar ingresos y gastos de forma realista.</li><li><b>Inflación:</b> entender cómo cambia el poder de compra.</li><li><b>Diversificación:</b> aprender por qué distribuir riesgos puede importar.</li><li><b>Interés compuesto:</b> reconocer el efecto del tiempo y la reinversión.</li></ul></div></article>
       <article class="card premium-feature" data-premium="true"><div class="icon">📥</div><h3>Reporte mensual</h3><p class="muted">Descargá un resumen de los movimientos de ejemplo.</p><div class="lock-content"><div class="lock-icon">🔒</div><p class="small">Función Premium</p></div><div class="feature-body hidden"><button onclick="downloadReport()">Descargar reporte CSV</button><p class="small">El archivo se genera en tu navegador.</p></div></article>
     </div>
+  </section>
+
+
+  <section class="tool" id="plantillas">
+    <div class="section-head">
+      <span class="tag green">PRODUCTO DIGITAL</span>
+      <h2>Plantillas FinanSmart</h2>
+      <p>Recursos descargables para organizar tus finanzas de forma sencilla.</p>
+    </div>
+    <article class="card" style="padding:0;overflow:hidden">
+      <img src="finansmart-budget-banner.png" alt="Presentación de FinanSmart Budget, plantilla de Excel para organizar ingresos, gastos y metas de ahorro" style="display:block;width:100%;height:auto">
+      <div style="padding:22px">
+        <span class="tag">EXCEL · DESCARGA DIGITAL</span>
+        <h3 style="font-size:1.5rem;margin:12px 0 6px">FinanSmart Budget</h3>
+        <p class="muted">Una plantilla editable para registrar ingresos y gastos, consultar tu balance, definir metas de ahorro y seguir tu progreso.</p>
+        <ul class="list">
+          <li>Resumen automático de ingresos, gastos y balance</li>
+          <li>Registro de movimientos con categorías</li>
+          <li>Metas de ahorro con indicador de progreso</li>
+          <li>Guía de uso paso a paso</li>
+        </ul>
+        <p class="small">Incluye datos ficticios de demostración que podés reemplazar por los tuyos.</p>
+        <a class="button" href="FinanSmart_Budget_Completa.xlsx" download>Descargar plantilla de muestra</a>
+        <p class="small" style="margin-top:12px">Esta es una descarga de demostración gratuita. Todavía no hay pagos ni suscripciones habilitados en la web.</p>
+      </div>
+    </article>
   </section>
 
   <section class="tool" id="gastos"><div class="section-head"><h2>🧾 Control mensual básico</h2><p>Calculá la diferencia entre tus ingresos y gastos.</p></div><div class="card tool-grid"><div><label for="income">Ingresos del mes ($)</label><input id="income" type="number" min="0" value="150000"><label for="expenses">Gastos del mes ($)</label><input id="expenses" type="number" min="0" value="95000"><button onclick="calcBudget()">Ver mi saldo</button></div><div><div class="result" id="budgetResult">Tu saldo aparecerá acá.</div><p class="small">Los cálculos se realizan en esta página y no se conectan a cuentas bancarias.</p></div></div></section>
